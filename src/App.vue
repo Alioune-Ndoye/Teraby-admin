@@ -54,7 +54,15 @@ const { connected: wsConnected } = useWebSocket((event) => {
     showToast(`Nouvelle réservation : ${event.payload?.name}`)
   }
   if (event.type === 'booking_updated') {
-    showToast('Réservation mise à jour')
+    const { status, source } = event.payload || {}
+    if (source === 'whatsapp') {
+      showToast(status === 'accepted'
+        ? '✅ Réservation acceptée via WhatsApp'
+        : '❌ Réservation refusée via WhatsApp'
+      )
+    } else {
+      showToast('Réservation mise à jour')
+    }
   }
   if (event.type === 'whatsapp_message') {
     showToast(`WhatsApp : ${event.payload?.message?.slice(0, 60)}`)
