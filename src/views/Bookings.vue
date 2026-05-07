@@ -198,6 +198,9 @@ const filters = computed(() => [
 
 const filtered = computed(() => {
   let list = store.items
+  if (activeFilter.value) {
+    list = list.filter((b) => b.status === activeFilter.value)
+  }
   if (search.value.trim()) {
     const q = search.value.toLowerCase()
     list = list.filter((b) =>
