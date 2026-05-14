@@ -28,4 +28,5 @@ export {
   WifiOff,
   Send,
   Download,
+  Image as ImageIcon,
 } from 'lucide-vue-next'

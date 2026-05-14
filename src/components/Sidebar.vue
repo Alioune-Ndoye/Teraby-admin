@@ -65,7 +65,7 @@ import { useBookingsStore } from '../stores/bookings.js'
 
 // Lucide-style inline SVG icons as render functions
 import {
-  LayoutDashboard, Calendar, CalendarDays, ImagePlus, Users, Settings, Bot
+  LayoutDashboard, Calendar, CalendarDays, ImagePlus, Users, Settings, Bot, ImageIcon
 } from './icons.js'
 
 const props = defineProps({ collapsed: Boolean })
@@ -79,8 +79,9 @@ const navItems = computed(() => [
   { to: '/bookings',   label: 'Réservations',    icon: Calendar,     badge: pendingCount.value },
   { to: '/schedule',   label: 'Planning',         icon: CalendarDays },
   { to: '/gallery',    label: 'Galerie',           icon: ImagePlus },
-  { to: '/team',       label: 'Équipe',            icon: Users },
-  { to: '/agents',     label: 'Agents IA',         icon: Bot },
+  { to: '/team',                label: 'Équipe',            icon: Users },
+  { to: '/service-backgrounds', label: 'Fonds de Services',  icon: ImageIcon },
+  { to: '/agents',              label: 'Agents IA',          icon: Bot },
   { to: '/settings',   label: 'Paramètres',        icon: Settings },
 ])
 </script>

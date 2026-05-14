@@ -87,6 +87,10 @@
               <input v-model="form.specialtiesRaw" class="input" placeholder="Luxe, Déménagement" />
             </div>
             <div>
+              <label class="label">LinkedIn URL (optionnel)</label>
+              <input v-model="form.linkedin" class="input" placeholder="https://linkedin.com/in/…" type="url" />
+            </div>
+            <div>
               <label class="label">Photo</label>
               <input type="file" accept="image/*" @change="onPhotoChange"
                 class="input file:mr-3 file:py-1 file:px-3 file:rounded-sm file:border-0 file:text-xs file:bg-orange-accent/10 file:text-orange-accent" />
@@ -147,7 +151,7 @@ const photoFile    = ref(null)
 const photoPreview = ref(null)
 const formError    = ref('')
 
-const form = ref({ name: '', role: '', bio: '', specialtiesRaw: '' })
+const form = ref({ name: '', role: '', bio: '', specialtiesRaw: '', linkedin: '' })
 
 onMounted(() => store.fetch())
 
@@ -169,8 +173,8 @@ function openModal(member = null) {
   photoPreview.value = null
   formError.value   = ''
   form.value = member
-    ? { name: member.name, role: member.role, bio: member.bio || '', specialtiesRaw: (member.specialties || []).join(', ') }
-    : { name: '', role: '', bio: '', specialtiesRaw: '' }
+    ? { name: member.name, role: member.role, bio: member.bio || '', specialtiesRaw: (member.specialties || []).join(', '), linkedin: member.linkedin || '' }
+    : { name: '', role: '', bio: '', specialtiesRaw: '', linkedin: '' }
   showModal.value = true
 }
 
@@ -193,6 +197,7 @@ async function handleSubmit() {
     if (form.value.bio) fd.append('bio', form.value.bio)
     const specialties = form.value.specialtiesRaw.split(',').map((s) => s.trim()).filter(Boolean)
     fd.append('specialties', JSON.stringify(specialties))
+    if (form.value.linkedin) fd.append('linkedin', form.value.linkedin)
     if (photoFile.value) fd.append('photo', photoFile.value)
 
     if (editing.value) {
